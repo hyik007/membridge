@@ -114,5 +114,7 @@ MemBridge's local Web Studio, CLI, and MCP Server are **100% free & open-source*
 ## Credits
 Built by **Hong Yik ([@hyik007](https://github.com/hyik007))** with AI pair-programming via **Google Antigravity**.
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/hyik007-membridge-76ib6f?v=6aadb3915a7a5b85c37460d8cbf08c5c)](https://m8ven.ai/mcp/hyik007-membridge-76ib6f?s=readme)
+
 ## License
 MIT — If MemBridge saved you time, a **Star ⭐** helps more people discover it!
