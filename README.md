@@ -10,6 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 [![hyik007/membridge MCP server](https://glama.ai/mcp/servers/hyik007/membridge/badges/score.svg)](https://glama.ai/mcp/servers/hyik007/membridge)
+[![M8ven Score](https://m8ven.ai/badge/mcp/hyik007-membridge-76ib6f?v=6aadb3915a7a5b85c37460d8cbf08c5c)](https://m8ven.ai/mcp/hyik007-membridge-76ib6f?s=readme)
 
 <br />
 
