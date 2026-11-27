@@ -1,12 +1,12 @@
 {
-  "name": "membridge",
+  "name": "@hylaw700/membridge",
   "version": "1.2.0",
   "description": "Universal AI Memory Teleport — Move your context, preferences, and projects across ChatGPT, Claude, Gemini, DeepSeek, and coding agents in 1 click.",
   "type": "module",
   "main": "./src/core/engine.mjs",
   "bin": {
-    "membridge": "./bin/cli.js",
-    "membridge-mcp": "./bin/mcp.js"
+    "membridge": "bin/cli.js",
+    "membridge-mcp": "bin/mcp.js"
   },
   "scripts": {
     "start": "node server.js",
@@ -27,7 +27,7 @@
   "author": "Hong Yik (@hyik007)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hyik007/membridge.git"
+    "url": "git+https://github.com/hyik007/membridge.git"
   },
   "homepage": "https://membridge.vercel.app",
   "bugs": {
