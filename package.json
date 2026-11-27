@@ -13,6 +13,26 @@
     "mcp": "node bin/mcp.js",
     "test": "node test/test.js && node test/mcp.test.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "index.html",
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Hong Yik (@hyik007)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyik007/membridge.git"
+  },
+  "homepage": "https://membridge.vercel.app",
+  "bugs": {
+    "url": "https://github.com/hyik007/membridge/issues"
+  },
   "keywords": [
     "ai-memory",
     "chatgpt",
@@ -20,6 +40,7 @@
     "gemini",
     "deepseek",
     "mcp",
+    "webmcp",
     "portable-memory",
     "llm-tools"
   ],
