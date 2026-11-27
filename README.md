@@ -31,7 +31,7 @@ Switching from **ChatGPT -> Claude -> Gemini -> DeepSeek** shouldn't force you t
 | Encrypted Portable Backup | Plaintext | Vendor lock-in | **AES-256-GCM + PBKDF2 `.membridge.enc` Vault (zero cloud)** |
 | Platform Limit Gauge & Auto-Fit | Manual cutting | No | **Live fit bar + 1-click Auto-Fit (e.g. ChatGPT 1,500-char cap)** |
 | Works across *all* major AIs | Usually 1 -> 1 | Coding tools only | **N-to-N (Claude, ChatGPT, Gemini, DeepSeek, Perplexity, MCP)** |
-| Persistent cross-agent MCP memory | No | Cloud / heavy setup | **Grade-A Glama MCP (`membridge_remember` / `membridge_recall`)** |
+| Persistent cross-agent MCP memory | No | Cloud / heavy setup | **Grade-A Glama MCP (`membridge_remember` / `membridge_recall`) + Chrome WebMCP (`document.modelContext`)** |
 | Optional AI Smart Compress | No | Paid cloud | **Local Ollama or BYO Key (direct from browser)** |
 | Auto-redacts API keys & emails | No | No | **Built-in secret masker (`sk-...`, `ghp_...`, AWS, emails)** |
 | Dependencies & Telemetry | Heavy | Cloud tracking | **0 npm dependencies · 100% local** |

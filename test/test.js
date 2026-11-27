@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import '../src/core/vault.js';
+import '../src/webmcp.js';
 import {
   SAMPLE_DATA,
   TARGETS,
@@ -12,6 +13,7 @@ import {
 } from '../src/core/engine.mjs';
 
 const { encryptVault, decryptVault, isEncryptedVault } = globalThis.MemBridgeVault;
+const { registerMemBridgeWebMCP } = globalThis.MemBridgeWebMCP;
 
 async function runTests() {
   // 1. Parse ChatGPT conversations.json
@@ -99,7 +101,33 @@ async function runTests() {
     'Wrong passphrase should reject decryption'
   );
 
-  console.log(`Verified ${Object.keys(TARGETS).length} target formatters, 4 input parsers, merge/dedup, auto-fit, AES-256 vault, and secret redaction.`);
+  // 9. Chrome WebMCP (document.modelContext + waitForToolsUntil with Promise.allSettled)
+  const registeredTools = new Map();
+  let waitedPromise = null;
+  const mockDoc = {
+    modelContext: {
+      registerTool: async (tool) => {
+        if (tool.name === 'membridge_list') throw new Error('Simulated partial failure');
+        registeredTools.set(tool.name, tool);
+      },
+      waitForToolsUntil: (promise) => {
+        waitedPromise = promise;
+      },
+    },
+  };
+  const webmcpRes = registerMemBridgeWebMCP(mockDoc, globalThis.MemBridge, {
+    getMemories: () => raw.items,
+    importText: () => {},
+  });
+  assert.equal(webmcpRes.supported, true, 'Should detect document.modelContext');
+  assert.ok(waitedPromise, 'Should call waitForToolsUntil(promise)');
+  const settled = await waitedPromise;
+  assert.equal(settled.length, 4, 'Promise.allSettled should wait for all 4 tool registrations');
+  assert.equal(registeredTools.size, 3, 'Remaining 3 tools should still register if 1 fails');
+  const redactOut = await registeredTools.get('membridge_redact').execute({ text: 'key sk-proj-abcd1234efgh5678ijkl9012' });
+  assert.ok(!redactOut.content[0].text.includes('sk-proj-'), 'WebMCP redact tool should mask secrets');
+
+  console.log(`Verified ${Object.keys(TARGETS).length} target formatters, 4 input parsers, merge/dedup, auto-fit, AES-256 vault, WebMCP, and secret redaction.`);
   console.log('ALL TESTS PASSED');
 }
 

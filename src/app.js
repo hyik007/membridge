@@ -689,4 +689,14 @@
   }
 
   loadInitialState();
+
+  // Expose lightweight studio bridge for Chrome WebMCP (document.modelContext)
+  window.MemBridgeStudio = {
+    getMemories: () => state.memories.slice(),
+    importText: (text, merge = true) => {
+      if (els.toggleMerge) els.toggleMerge.checked = Boolean(merge);
+      els.rawInput.value = text;
+      runExtraction(text, 'webmcp-import.txt');
+    },
+  };
 })();
