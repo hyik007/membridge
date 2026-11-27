@@ -5,6 +5,7 @@
 **Move your identity, active projects, tech stack, preferences, and rules across ChatGPT, Claude, Gemini, DeepSeek, Grok, and coding agents in 1 click — 100% locally with zero dependencies.**
 
 [![Try Live App](https://img.shields.io/badge/Try_Live_App-membridge.vercel.app-10b981?style=for-the-badge)](https://membridge.vercel.app)
+[![npm](https://img.shields.io/npm/v/%40hylaw700%2Fmembridge?color=cb3837&logo=npm&style=for-the-badge)](https://www.npmjs.com/package/@hylaw700/membridge)
 [![Tests](https://img.shields.io/github/actions/workflow/status/hyik007/membridge/test.yml?branch=main&label=Tests&style=for-the-badge)](https://github.com/hyik007/membridge/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/hyik007/membridge?color=6366f1&style=for-the-badge)](https://github.com/hyik007/membridge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -80,13 +81,13 @@ MemBridge ships a zero-dependency [Model Context Protocol](https://modelcontextp
 | `membridge_format` | Convert memories into a ready-to-paste pack for `claude`, `chatgpt`, `gemini`, `deepseek`, `markdown`, or `json` |
 | `membridge_redact` | Mask API keys, tokens, and emails in any text |
 
-Add to your MCP config:
+Add to your MCP config (zero git clone required via `npx`):
 ```json
 {
   "mcpServers": {
     "membridge": {
-      "command": "node",
-      "args": ["/absolute/path/to/membridge/bin/mcp.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "@hylaw700/membridge", "membridge-mcp"]
     }
   }
 }
