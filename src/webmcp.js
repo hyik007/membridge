@@ -129,6 +129,14 @@
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const tools = buildWebMCPTools(engine, studio);
 
+    const state = {
+      supported: true,
+      registered: tools.length,
+      isReady: false,
+      readyPromise: null,
+      controller,
+    };
+
     // Use Promise.allSettled() so one failed registration never prematurely resolves waitForToolsUntil()
     const readyPromise = Promise.allSettled(
       tools.map((tool) =>
@@ -136,7 +144,15 @@
           modelContext.registerTool(tool, controller ? { signal: controller.signal } : undefined)
         )
       )
-    );
+    ).then((results) => {
+      state.isReady = true;
+      if (doc && typeof doc.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        doc.dispatchEvent(new CustomEvent('membridge:webmcp-ready', { detail: { count: results.length } }));
+      }
+      return results;
+    });
+
+    state.readyPromise = readyPromise;
 
     if (typeof modelContext.waitForToolsUntil === 'function') {
       modelContext.waitForToolsUntil(readyPromise);
@@ -151,7 +167,7 @@
       badge.hidden = false;
     }
 
-    return { supported: true, registered: tools.length, readyPromise, controller };
+    return state;
   }
 
   const api = { buildWebMCPTools, registerMemBridgeWebMCP };
